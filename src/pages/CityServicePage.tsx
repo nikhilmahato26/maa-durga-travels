@@ -35,10 +35,7 @@ export default function CityServicePage({ page }: CityServicePageProps) {
     (item) => item.cityId === page.cityId && item.serviceType !== page.serviceType
   );
   const otherPages = SEO_PAGES.filter((item) => item.slug !== page.slug);
-  const jsonLd = getPageJsonLd(
-    page,
-    typeof window !== 'undefined' ? window.location.origin : ''
-  );
+  const jsonLd = getPageJsonLd(page, BUSINESS_INFO.siteUrl);
 
   const handleBookCity = () => {
     const msg = `Hello ${BUSINESS_INFO.name} (${page.city} Office),\n\nI am interested in *${page.primaryKeyword}*.\n\nPlease share vehicle availability and pricing.`;

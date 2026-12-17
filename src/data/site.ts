@@ -12,6 +12,7 @@ export interface OfficeLocation {
 
 export const BUSINESS_INFO = {
   name: "Maa Durga Travels & Car Rental",
+  siteUrl: "https://www.maadurgatravels.com",
   whatsappNumber: "7061627992",
   phoneNumber: "7061627992",
   displayPhone: "+91 7061627992",

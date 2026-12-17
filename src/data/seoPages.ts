@@ -585,10 +585,11 @@ export const getSeoPageBySlug = (slug: string): SeoPageConfig | undefined =>
 export const getOfficeByCityId = (cityId: OfficeLocation['id']): OfficeLocation =>
   OFFICE_LOCATIONS.find((office) => office.id === cityId) ?? OFFICE_LOCATIONS[0];
 
-export const getPageJsonLd = (page: SeoPageConfig, origin = '') => {
+export const getPageJsonLd = (page: SeoPageConfig, origin = BUSINESS_INFO.siteUrl) => {
   const office = getOfficeByCityId(page.cityId);
-  const pageUrl = `${origin}/${page.slug}`;
-  const logoUrl = `${origin}/logo.png`;
+  const baseOrigin = origin.replace(/\/+$/, '');
+  const pageUrl = `${baseOrigin}/${page.slug}`;
+  const logoUrl = `${baseOrigin}/logo.png`;
 
   return {
     '@context': 'https://schema.org',
@@ -600,7 +601,7 @@ export const getPageJsonLd = (page: SeoPageConfig, origin = '') => {
             '@type': 'ListItem',
             position: 1,
             name: 'Home',
-            item: origin || '/',
+            item: `${baseOrigin}/`,
           },
           {
             '@type': 'ListItem',

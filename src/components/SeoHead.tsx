@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { BUSINESS_INFO } from '../data/site';
 
 interface SeoHeadProps {
   title: string;
@@ -28,8 +29,7 @@ export default function SeoHead({ title, description, keywords, path, jsonLd }: 
     upsertMeta('name', 'twitter:title', title);
     upsertMeta('name', 'twitter:description', description);
 
-    const origin = window.location.origin;
-    const canonicalUrl = `${origin}${path === '/' ? '/' : path}`;
+    const canonicalUrl = `${BUSINESS_INFO.siteUrl}${path === '/' ? '/' : path}`;
     upsertMeta('property', 'og:url', canonicalUrl);
 
     let canonicalEl = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');

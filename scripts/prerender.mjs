@@ -5,7 +5,8 @@ import { build } from 'vite';
 const rootDir = process.cwd();
 const distDir = path.resolve(rootDir, 'dist');
 const ssrOutDir = path.resolve(rootDir, 'dist-ssr');
-const siteUrl = (process.env.VITE_SITE_URL || '').replace(/\/+$/, '');
+const DEFAULT_SITE_URL = 'https://www.maadurgatravels.com';
+const siteUrl = (process.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '');
 
 const escapeHtml = (value) =>
   value
@@ -20,7 +21,31 @@ const replaceMetaContent = (html, attr, key, content) => {
   return html.replace(regex, `$1${escaped}$2`);
 };
 
+const upsertCanonical = (html, canonicalUrl) => {
+  const escaped = escapeHtml(canonicalUrl);
+  if (/<link\s+rel="canonical"/i.test(html)) {
+    return html.replace(
+      /(<link\s+rel="canonical"\s+href=")[^"]*(")/i,
+      `$1${escaped}$2`
+    );
+  }
+  return html.replace('</head>', `    <link rel="canonical" href="${escaped}" />\n  </head>`);
+};
+
+const upsertRouteJsonLd = (html, jsonLd) => {
+  if (!jsonLd) return html;
+  const tag = `<script id="route-jsonld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`;
+  if (/<script\s+id="route-jsonld"/i.test(html)) {
+    return html.replace(
+      /<script\s+id="route-jsonld"[^>]*>[\s\S]*?<\/script>/i,
+      tag
+    );
+  }
+  return html.replace('</head>', `    ${tag}\n  </head>`);
+};
+
 const injectHeadSeo = (templateHtml, { title, description, keywords, routePath, jsonLd }) => {
+  const fullUrl = `${siteUrl}${routePath === '/' ? '/' : routePath}`;
   let html = templateHtml;
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -28,24 +53,11 @@ const injectHeadSeo = (templateHtml, { title, description, keywords, routePath, 
   html = replaceMetaContent(html, 'name', 'keywords', keywords);
   html = replaceMetaContent(html, 'property', 'og:title', title);
   html = replaceMetaContent(html, 'property', 'og:description', description);
+  html = replaceMetaContent(html, 'property', 'og:url', fullUrl);
   html = replaceMetaContent(html, 'name', 'twitter:title', title);
   html = replaceMetaContent(html, 'name', 'twitter:description', description);
-
-  const extraTags = [];
-  if (siteUrl) {
-    const fullUrl = `${siteUrl}${routePath === '/' ? '/' : routePath}`;
-    extraTags.push(`<link rel="canonical" href="${escapeHtml(fullUrl)}" />`);
-    extraTags.push(`<meta property="og:url" content="${escapeHtml(fullUrl)}" />`);
-  }
-  if (jsonLd) {
-    extraTags.push(
-      `<script id="route-jsonld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>`
-    );
-  }
-
-  if (extraTags.length > 0) {
-    html = html.replace('</head>', `    ${extraTags.join('\n    ')}\n  </head>`);
-  }
+  html = upsertCanonical(html, fullUrl);
+  html = upsertRouteJsonLd(html, jsonLd);
 
   return html;
 };
@@ -73,18 +85,9 @@ async function runPrerender() {
     '<div id="root"></div>',
     `<div id="root">${homeHtmlBody}</div>`
   );
-  if (HOME_FAQ_JSON_LD) {
-    homeDoc = homeDoc.replace(
-      '</head>',
-      `    <script id="route-jsonld" type="application/ld+json">${JSON.stringify(HOME_FAQ_JSON_LD)}</script>\n  </head>`
-    );
-  }
-  if (siteUrl) {
-    homeDoc = homeDoc.replace(
-      '</head>',
-      `    <link rel="canonical" href="${escapeHtml(siteUrl)}/" />\n  </head>`
-    );
-  }
+  homeDoc = upsertCanonical(homeDoc, `${siteUrl}/`);
+  homeDoc = replaceMetaContent(homeDoc, 'property', 'og:url', `${siteUrl}/`);
+  homeDoc = upsertRouteJsonLd(homeDoc, HOME_FAQ_JSON_LD);
   await fs.writeFile(path.join(distDir, 'index.html'), homeDoc, 'utf-8');
 
   // 2. Prerender all 8 city/service SEO landing pages
@@ -108,14 +111,13 @@ async function runPrerender() {
     await fs.writeFile(path.join(pageDir, 'index.html'), pageDoc, 'utf-8');
   }
 
-  // 3. Optional sitemap.xml + robots.txt Sitemap directive when VITE_SITE_URL is configured
-  if (siteUrl) {
-    const today = new Date().toISOString().split('T')[0];
-    const urls = [
-      { loc: `${siteUrl}/`, priority: '1.0' },
-      ...SEO_PAGES.map((p) => ({ loc: `${siteUrl}/${p.slug}`, priority: '0.9' })),
-    ];
-    const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
+  // 3. Generate sitemap.xml and robots.txt in dist/
+  const today = new Date().toISOString().split('T')[0];
+  const urls = [
+    { loc: `${siteUrl}/`, priority: '1.0' },
+    ...SEO_PAGES.map((p) => ({ loc: `${siteUrl}/${p.slug}`, priority: '0.9' })),
+  ];
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls
   .map(
@@ -129,16 +131,15 @@ ${urls
   .join('\n')}
 </urlset>
 `;
-    await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
-    await fs.writeFile(
-      path.join(distDir, 'robots.txt'),
-      `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
-      'utf-8'
-    );
-  }
+  await fs.writeFile(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf-8');
+  await fs.writeFile(
+    path.join(distDir, 'robots.txt'),
+    `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
+    'utf-8'
+  );
 
   await fs.rm(ssrOutDir, { recursive: true, force: true });
-  console.log(`Prerendered / and ${SEO_PAGES.length} city SEO pages into dist/`);
+  console.log(`Prerendered / and ${SEO_PAGES.length} city SEO pages for ${siteUrl} into dist/`);
 }
 
 runPrerender().catch((err) => {
