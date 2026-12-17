@@ -55,7 +55,8 @@ export default function VehicleRental() {
               <div className="relative h-60 md:h-64 bg-slate-100 overflow-hidden">
                 <img
                   src={getVehicleImage(vehicle.image)}
-                  alt={vehicle.name}
+                  alt={`${vehicle.name} — Car Rental & Taxi Service in Bhagalpur, Banka, Patna & Deoghar`}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
                 <span className="absolute top-4 right-4 bg-primary text-white text-[11px] font-bold px-3 py-1.5 rounded-full uppercase tracking-wider shadow-md">

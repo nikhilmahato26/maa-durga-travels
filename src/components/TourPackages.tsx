@@ -57,7 +57,8 @@ export default function TourPackages() {
                 <div className="relative h-56 overflow-hidden">
                   <img
                     src={DEST_IMAGES[pkg.image] || deogharImg}
-                    alt={pkg.name}
+                    alt={`${pkg.name} — Maa Durga Travels Tour Package`}
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Duration badge */}
@@ -97,7 +98,7 @@ export default function TourPackages() {
                     </div>
 
                     <p className="text-xs text-brand-text-muted font-medium mb-5 flex items-center">
-                      <MapPin className="w-3 h-3 text-secondary mr-1" /> Departures from Bhagalpur, Patna & Deoghar
+                      <MapPin className="w-3 h-3 text-secondary mr-1" /> Departures from Bhagalpur, Banka, Patna & Deoghar
                     </p>
 
                     <hr className="border-slate-100 my-4" />

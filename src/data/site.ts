@@ -1,3 +1,15 @@
+export interface OfficeLocation {
+  id: string;
+  city: string;
+  label: string;
+  serviceTitle: string;
+  address: string;
+  phoneNumber: string;
+  displayPhone: string;
+  googleMapsEmbedUrl: string;
+  googleMapsShareUrl: string;
+}
+
 export const BUSINESS_INFO = {
   name: "Maa Durga Travels & Car Rental",
   whatsappNumber: "7061627992",
@@ -8,6 +20,53 @@ export const BUSINESS_INFO = {
   email: "maadurgatravelsandcarrental@gmail.com",
   address: "Bhagalpur, Bihar, India"
 };
+
+export const OFFICE_LOCATIONS: OfficeLocation[] = [
+  {
+    id: "bhagalpur",
+    city: "Bhagalpur",
+    label: "Head Office",
+    serviceTitle: "Car Rental & Taxi Service in Bhagalpur",
+    address: "Bhagalpur, Bihar, India",
+    phoneNumber: "7061627992",
+    displayPhone: "+91 7061627992",
+    googleMapsEmbedUrl: BUSINESS_INFO.googleMapsEmbedUrl,
+    googleMapsShareUrl: BUSINESS_INFO.googleMapsShareUrl
+  },
+  {
+    id: "banka",
+    city: "Banka",
+    label: "Banka Office",
+    serviceTitle: "Car Rental & Taxi Service in Banka",
+    address: "Nehru Colony, Banka, Bihar 813102",
+    phoneNumber: "9279423329",
+    displayPhone: "+91 9279423329",
+    googleMapsEmbedUrl: "https://maps.google.com/maps?q=Nehru%20Colony%2C%20Banka%2C%20Bihar%20813102&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    googleMapsShareUrl: "https://www.google.com/maps/search/?api=1&query=Nehru%20Colony%2C%20Banka%2C%20Bihar%20813102"
+  },
+  {
+    id: "deoghar",
+    city: "Deoghar",
+    label: "Deoghar Office",
+    serviceTitle: "Car Rental & Taxi Service in Deoghar",
+    address: "Shiv Ram Jha Chowk, Near Hanuman Temple, Williams Town, Deoghar, Jharkhand 814112",
+    phoneNumber: "6206220630",
+    displayPhone: "+91 6206220630",
+    googleMapsEmbedUrl: "https://maps.google.com/maps?q=Shiv%20Ram%20Jha%20Chowk%2C%20Williams%20Town%2C%20Deoghar%2C%20Jharkhand%20814112&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    googleMapsShareUrl: "https://www.google.com/maps/search/?api=1&query=Shiv%20Ram%20Jha%20Chowk%2C%20Near%20Hanuman%20Temple%2C%20Williams%20Town%2C%20Deoghar%2C%20Jharkhand%20814112"
+  },
+  {
+    id: "patna",
+    city: "Patna",
+    label: "Patna Office",
+    serviceTitle: "Car Rental & Taxi Service in Patna",
+    address: "Shyama, Manali Manor Apartment, Jagdeopath, 150 Mtrs South of Pillar 10, Bailey Rd, Patna, Bihar 800014",
+    phoneNumber: "9279423329",
+    displayPhone: "+91 9279423329",
+    googleMapsEmbedUrl: "https://maps.google.com/maps?q=Manali%20Manor%20Apartment%2C%20Jagdeopath%2C%20Bailey%20Rd%2C%20Patna%2C%20Bihar%20800014&t=&z=15&ie=UTF8&iwloc=&output=embed",
+    googleMapsShareUrl: "https://www.google.com/maps/search/?api=1&query=Shyama%2C%20Manali%20Manor%20Apartment%2C%20Jagdeopath%2C%20Bailey%20Rd%2C%20Patna%2C%20Bihar%20800014"
+  }
+];
 
 export interface Vehicle {
   id: string;
@@ -227,21 +286,27 @@ export const TOUR_PACKAGES: TourPackage[] = [
 export const SERVICES = [
   {
     id: "car-rental-bhagalpur",
-    title: "Car Rentals in Bhagalpur",
+    title: "Car Rental & Taxi Service in Bhagalpur",
     icon: "map-pin",
-    description: "Reliable and affordable car rental service across Bhagalpur city and surrounding areas."
+    description: "Reliable and affordable car rental and taxi service across Bhagalpur city and surrounding areas."
   },
   {
-    id: "car-rental-patna",
-    title: "Car Rental in Patna",
+    id: "car-rental-banka",
+    title: "Car Rental & Taxi Service in Banka",
     icon: "map-pin",
-    description: "Premium cab and car rental services available across Patna for local and outstation needs."
+    description: "Trusted local and outstation cabs in Banka from our Nehru Colony office. Call +91 9279423329."
   },
   {
     id: "car-rental-deoghar",
-    title: "Car Rental in Deoghar",
+    title: "Car Rental & Taxi Service in Deoghar",
     icon: "map-pin",
-    description: "Comfortable and safe car rental services in Deoghar for pilgrimages and local travel."
+    description: "Comfortable cabs in Deoghar near Williams Town & Hanuman Temple for pilgrimages and travel. Call +91 6206220630."
+  },
+  {
+    id: "car-rental-patna",
+    title: "Car Rental & Taxi Service in Patna",
+    icon: "map-pin",
+    description: "Premium cab and taxi services from our Bailey Rd, Jagdeopath office in Patna. Call +91 9279423329."
   },
   {
     id: "airport-transfer",
@@ -321,15 +386,19 @@ export const TESTIMONIALS = [
   {
     name: "Vikram Shah",
     rating: 5,
-    text: "Best taxi service in Bhagalpur, Patna & Deoghar. Punctual pickup at 4 AM, highly professional driver, and neat Ertiga SUV. Recommended for family travel.",
+    text: "Best taxi service in Bhagalpur, Banka, Patna & Deoghar. Punctual pickup at 4 AM, highly professional driver, and neat Ertiga SUV. Recommended for family travel.",
     location: "Patna"
   }
 ];
 
 export const FAQS = [
   {
+    question: "Where are your branch offices located?",
+    answer: "We operate offices in Bhagalpur (Head Office), Banka (Nehru Colony, Banka, Bihar 813102), Deoghar (Shiv Ram Jha Chowk, near Hanuman Temple, Williams Town, Deoghar, Jharkhand 814112), and Patna (Shyama, Manali Manor Apartment, Jagdeopath, Bailey Rd, Patna, Bihar 800014)."
+  },
+  {
     question: "Do you provide airport pickup?",
-    answer: "Yes, we provide premium outstation pickup and drop-off services to Patna (PAT) airport, Ranchi (IXR) airport, Bagdogra (IXB) airport, and Deoghar airport directly from Bhagalpur, Patna & Deoghar."
+    answer: "Yes, we provide premium outstation pickup and drop-off services to Patna (PAT) airport, Ranchi (IXR) airport, Bagdogra (IXB) airport, and Deoghar airport directly from Bhagalpur, Banka, Patna & Deoghar."
   },
   {
     question: "Can I book a vehicle for multiple days?",

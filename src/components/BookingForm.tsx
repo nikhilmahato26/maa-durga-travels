@@ -61,7 +61,7 @@ export default function BookingForm() {
             </label>
             <input
               type="text"
-              placeholder="e.g. Patna Station"
+              placeholder="e.g. Patna / Banka / Bhagalpur"
               {...register('pickup', { required: 'Pickup location is required' })}
               className={`w-full bg-slate-50 text-brand-text placeholder-slate-400 text-sm px-3.5 py-3 pl-3 rounded-xl border transition-all focus:outline-none focus:ring-2 focus:ring-secondary ${
                 errors.pickup ? 'border-red-400 focus:ring-red-400' : 'border-slate-200'
@@ -83,6 +83,8 @@ export default function BookingForm() {
             >
               <option value="Patna">Patna</option>
               <option value="Deoghar">Deoghar</option>
+              <option value="Banka">Banka</option>
+              <option value="Bhagalpur">Bhagalpur</option>
               <option value="Purnia">Purnia</option>
               <option value="Gaya">Gaya</option>
             </select>

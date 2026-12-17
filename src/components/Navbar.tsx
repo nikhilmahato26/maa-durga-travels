@@ -1,10 +1,13 @@
 import { useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { BUSINESS_INFO, getWhatsAppLink, buildGeneralBookingMsg } from '../data/site';
 import logoImg from '../assets/logo.jpg';
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const navLinks = [
     { name: 'Home', href: '#home' },
@@ -24,6 +27,10 @@ export default function Navbar() {
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsOpen(false);
+    if (location.pathname !== '/') {
+      navigate(href === '#home' ? '/' : `/${href}`);
+      return;
+    }
     const targetElement = document.querySelector(href);
     if (targetElement) {
       const navHeight = 80; // height of navigation bar
@@ -43,13 +50,13 @@ export default function Navbar() {
         <div className="flex items-center justify-between gap-8">
           {/* Logo Section */}
           <a href="#home" onClick={(e) => handleLinkClick(e, '#home')} className="flex items-center space-x-3 select-none flex-shrink-0">
-            <img src={logoImg} alt="Maa Durga Travels & Car Rental" className="h-11 sm:h-14 w-auto object-contain rounded-lg border border-slate-100/80" />
+            <img src={logoImg} alt="Maa Durga Travels & Car Rental" className="h-12 sm:h-14 w-12 sm:w-14 object-cover rounded-xl border border-amber-200/80 shadow-xs" />
             <div className="hidden sm:flex flex-col">
-              <span className="text-[10px] uppercase tracking-widest font-extrabold text-primary leading-none">
-                Bhagalpur • Patna
+              <span className="text-sm font-extrabold tracking-tight text-primary leading-tight">
+                Maa Durga Travels
               </span>
-              <span className="text-[10px] uppercase tracking-widest font-extrabold text-secondary mt-1 leading-none">
-                • Deoghar
+              <span className="text-[10px] uppercase tracking-wider font-extrabold text-secondary mt-0.5 leading-none">
+                Bhagalpur • Banka • Patna • Deoghar
               </span>
             </div>
           </a>

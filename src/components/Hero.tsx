@@ -58,7 +58,7 @@ export default function Hero() {
           className="text-4xl sm:text-5xl md:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1] font-heading"
         >
           Your Trusted <span className="text-accent">Travel Partner</span> <br className="hidden sm:inline" />
-          in Bhagalpur, Patna & Deoghar
+          in Bhagalpur, Banka, Patna & Deoghar
         </motion.h1>
 
         <motion.p

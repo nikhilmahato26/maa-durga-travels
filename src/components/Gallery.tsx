@@ -100,7 +100,7 @@ export default function Gallery() {
       title: 'Scenic Outstation Routes',
       category: 'travel',
       img: heroBg,
-      desc: 'Explore highways across Bhagalpur, Patna & Deoghar.'
+      desc: 'Explore highways across Bhagalpur, Banka, Patna & Deoghar.'
     }
   ];
 
@@ -172,7 +172,8 @@ export default function Gallery() {
                 {/* Photo frame */}
                 <img
                   src={item.img as string}
-                  alt={item.title}
+                  alt={`${item.title} — Maa Durga Travels & Car Rental`}
+                  loading="lazy"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
 
